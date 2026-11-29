@@ -252,8 +252,8 @@ def main():
         # ledger line for A5 (above the staff)
         if name == "A5":
             hline(cx - 24, cx + 24, cy, STAFF, t=3)
-        # note number above the stem
-        draw_text_centered(cx, cy - 82, str(i + 1), 2, GOLD_LIGHT)
+        # note number above the stem (scale 3: legible at a glance)
+        draw_text_centered(cx, cy - 90, str(i + 1), 3, GOLD_LIGHT)
         # stem (up) + filled head, tilted like a real note
         vline(cx + 12, cy - 52, cy - 2, NOTE, t=4)
         fill_ellipse(cx, cy, 15, 10, NOTE, rot_deg=-18)
