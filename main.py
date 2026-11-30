@@ -9,8 +9,7 @@ Standard library only (zlib + struct for a hand-written PNG encoder).
 No Pillow, no network, no external files. Deterministic output.
 
 Usage: python3 main.py
-Writes entry.png to $MAKEFUN_OUTPUT_DIR (when set), /output/entry.png,
-and out/entry.png (relative to the working directory).
+Writes entry.png only to $MAKEFUN_OUTPUT_DIR (when set), else /output/entry.png.
 """
 
 import os
@@ -287,12 +286,8 @@ def main():
 
     data = png_bytes()
 
-    targets = []
-    out_env = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if out_env:
-        targets.append(os.path.join(out_env, "entry.png"))
-    targets.append("/output/entry.png")
-    targets.append(os.path.join("out", "entry.png"))
+    out_env = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    targets = [os.path.join(out_env, "entry.png")]
 
     for path in targets:
         d = os.path.dirname(path)
